@@ -2,46 +2,27 @@ import pygame
 import sys
 import time
 import vars as v
-import classes as c
+import defs as d
 
 pygame.init()
 screen = pygame.display.set_mode((v.WID, v.HEI))
-pygame.display.set_caption("Shape Survival")
+pygame.display.set_caption(f'Shape Survival {v.VERSION}')
 running = True
 game_over = False
 clock = pygame.time.Clock()
 start_time = time.time()
 
-player = c.Player(v.WID // 2, v.HEI // 2, 10, 30)
-enemies = [
-    c.EnemyBox(100, 100, 10, 50, v.RED, 150, v.DIRECTIONS),
-    c.EnemyBox(100, 700, 10, 50, v.RED, 150, v.DIRECTIONS),
-    c.EnemyBox(700, 100, 10, 50, v.RED, 150, v.DIRECTIONS),
-    c.EnemyBox(700, 700, 10, 50, v.RED, 150, v.DIRECTIONS),
-]
-
-font_small = pygame.font.SysFont(None, 48)
-font_big = pygame.font.SysFont(None, 120)
-font_time = pygame.font.SysFont(None, 24)
+player, enemies, font_small, font_big, font_time = d.init(pygame)
 
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_ESCAPE:
-                running = False
-
-            if game_over and event.key == pygame.K_r:
-                player = c.Player(v.WID // 2, v.HEI // 2, 10, 30)
-                enemies = [
-                    c.EnemyBox(100, 100, 10, 50, v.RED, 150, v.DIRECTIONS),
-                    c.EnemyBox(100, 700, 10, 50, v.RED, 150, v.DIRECTIONS),
-                    c.EnemyBox(700, 100, 10, 50, v.RED, 150, v.DIRECTIONS),
-                    c.EnemyBox(700, 700, 10, 50, v.RED, 150, v.DIRECTIONS),
-                ]
-                game_over = False
+    keys = pygame.key.get_pressed()
+    if game_over and keys[pygame.K_r]:
+        player, enemies, font_small, font_big, font_time = d.init(pygame)
+        game_over = False
 
     if not game_over:
         player.movement()
@@ -62,14 +43,14 @@ while running:
             e.render(screen)
         current_time = time.time()
         int_time = int(current_time - start_time)
-        time_render = font_time.render(f"Время: {int_time} секунды", True, v.BLUE)
+        time_render = font_time.render(f'Время: {int_time} сек.', True, v.BLUE)
         screen.blit(time_render, (10, 10))
     else:
         game_over_text = font_big.render("ПОРАЖЕНИЕ", True, v.WHITE)
         screen.blit(game_over_text, (v.WID // 2 - game_over_text.get_width() // 2, v.HEI // 2 - 40))
         restart_text = font_small.render("Нажмите R чтобы начать заново", True, v.WHITE)
         screen.blit(restart_text, (v.WID // 2 - restart_text.get_width() // 2, v.HEI // 2 + 40))
-        time_text = font_time.render(f'Вы продержались {int_time} секунды.', True, v.WHITE)
+        time_text = font_time.render(f'Вы продержались {int_time} сек.', True, v.WHITE)
         screen.blit(time_text, (v.WID // 2 - time_text.get_width() // 2, v.HEI // 2 + 80))
     pygame.display.flip()
     clock.tick(60)
