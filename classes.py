@@ -51,9 +51,7 @@ class EnemyBox():
         self.frames = frames
         self.directions = directions
 
-    def movement(self, game_over):
-        if game_over:
-            return
+    def movement(self):
         if self.frames == 0:
             self.directions = random.choice(v.DIRECTIONS)
             self.frames = 30

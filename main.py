@@ -29,7 +29,7 @@ while running:
         player.barrier()
 
         for e in enemies:
-            e.movement(game_over)
+            e.movement()
             e.barrier()
 
         if player.is_hit(enemies):
