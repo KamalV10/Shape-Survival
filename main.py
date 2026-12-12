@@ -52,6 +52,7 @@ while running:
         screen.blit(restart_text, (v.WID // 2 - restart_text.get_width() // 2, v.HEI // 2 + 40))
         time_text = font_time.render(f'Вы продержались {int_time} сек.', True, v.WHITE)
         screen.blit(time_text, (v.WID // 2 - time_text.get_width() // 2, v.HEI // 2 + 80))
+        start_time = time.time()
     pygame.display.flip()
     clock.tick(60)
 
