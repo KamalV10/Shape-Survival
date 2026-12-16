@@ -12,7 +12,7 @@ game_over = False
 clock = pygame.time.Clock()
 start_time = time.time()
 
-player, enemies, font_small, font_big, font_time = d.init(pygame)
+player, box_enemies, font_small, font_big, font_time = d.init(pygame)
 
 while running:
     for event in pygame.event.get():
@@ -21,25 +21,25 @@ while running:
 
     keys = pygame.key.get_pressed()
     if game_over and keys[pygame.K_r]:
-        player, enemies, font_small, font_big, font_time = d.init(pygame)
+        player, box_enemies, font_small, font_big, font_time = d.init(pygame)
         game_over = False
 
     if not game_over:
         player.movement()
         player.barrier()
 
-        for e in enemies:
+        for e in box_enemies:
             e.movement()
             e.barrier()
 
-        if player.is_hit(enemies):
+        if player.is_hit(box_enemies):
             game_over = True
 
     screen.fill(v.BLACK)
 
     if not game_over:
         player.render(screen)
-        for e in enemies:
+        for e in box_enemies:
             e.render(screen)
         current_time = time.time()
         int_time = int(current_time - start_time)
