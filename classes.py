@@ -83,3 +83,11 @@ class EnemyBox():
 
     def check_collision(self, other):
         return self.get_rect().colliderect(other.get_rect())
+
+class CircleEnemy():
+    def __init__(self, x, y, speed, size, color, frames, directions):
+        self.x = x
+        self.y = y
+        self.speed = speed
+        self.size = size
+        self.color = color

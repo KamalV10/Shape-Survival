@@ -7,7 +7,10 @@ def init(pygame):
         c.EnemyBox(100, 700, 10, 50, v.RED, 150, v.DIRECTIONS),
         c.EnemyBox(700, 100, 10, 50, v.RED, 150, v.DIRECTIONS),
         c.EnemyBox(700, 700, 10, 50, v.RED, 150, v.DIRECTIONS),
-        ] 
+        ]
+    circle_enemies = [
+        
+    ]
     font_small = pygame.font.SysFont(None, 48)
     font_big = pygame.font.SysFont(None, 120)
     font_time = pygame.font.SysFont(None, 24)
