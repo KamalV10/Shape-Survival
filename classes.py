@@ -41,45 +41,39 @@ class Player():
             if self.get_rect().colliderect(enemy.get_rect()):
                 return True
         return False
+    
 class EnemyBox():
     def __init__(self, x, y, speed, size, color, frames, directions):
-        self.x = x
-        self.y = y
+        self.pos = pygame.math.Vector2(x, y)
         self.speed = speed
         self.size = size
         self.color = color
         self.frames = frames
         self.directions = directions
+        self.direction = random.choice(directions)
 
     def movement(self):
-        if self.frames == 0:
-            self.directions = random.choice(v.DIRECTIONS)
+        if self.frames <= 0:
+            self.direction = random.choice(self.directions)
             self.frames = 30
-        if self.directions == "up":
-            self.y -= self.speed
-        elif self.directions == "down":
-            self.y += self.speed
-        elif self.directions == "left":
-            self.x -= self.speed
-        elif self.directions == "right":
-            self.x += self.speed
+        self.pos += self.direction * self.speed
         self.frames -= 1
 
     def barrier(self):
-        if self.x < 0:
-            self.x = 0
-        if self.x > v.WID - self.size:
-            self.x = v.WID - self.size
-        if self.y < 0:
-            self.y = 0
-        if self.y > v.HEI - self.size:
-            self.y = v.HEI - self.size
+        if self.pos.x < 0:
+            self.pos.x = 0
+        if self.pos.x > v.WID - self.size:
+            self.pos.x = v.WID - self.size
+        if self.pos.y < 0:
+            self.pos.y = 0
+        if self.pos.y > v.HEI - self.size:
+            self.pos.y = v.HEI - self.size
 
     def render(self, screen):
-        pygame.draw.rect(screen, self.color, (self.x, self.y, self.size, self.size))
+        pygame.draw.rect(screen, self.color, (self.pos.x, self.pos.y, self.size, self.size))
 
     def get_rect(self):
-        return pygame.Rect(self.x, self.y, self.size, self.size)
+        return pygame.Rect(self.pos.x, self.pos.y, self.size, self.size)
 
     def check_collision(self, other):
         return self.get_rect().colliderect(other.get_rect())
@@ -88,6 +82,8 @@ class CircleEnemy():
     def __init__(self, x, y, speed, size, color, frames, directions):
         self.x = x
         self.y = y
+    def __init__(self, x, y, speed, size, color):
+        self.pos = pygame.math.Vector2(x, y)
         self.speed = speed
         self.size = size
-        self.color = color
+        self.color = color        self.color = color
