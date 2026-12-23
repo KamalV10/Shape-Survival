@@ -12,7 +12,7 @@ game_over = False
 clock = pygame.time.Clock()
 start_time = time.time()
 
-player, box_enemies, font_small, font_big, font_time = d.init(pygame)
+player, box_enemies, circle_enemies, font_small, font_big, font_time = d.init(pygame)
 
 while running:
     for event in pygame.event.get():
@@ -21,8 +21,9 @@ while running:
 
     keys = pygame.key.get_pressed()
     if game_over and keys[pygame.K_r]:
-        player, box_enemies, font_small, font_big, font_time = d.init(pygame)
+        player, box_enemies, circle_enemies, font_small, font_big, font_time = d.init(pygame)
         game_over = False
+        start_time = time.time()
 
     if not game_over:
         player.movement()
@@ -31,8 +32,10 @@ while running:
         for be in box_enemies:
             be.movement()
             be.barrier()
+        for ce in circle_enemies:
+            ce.movement()
 
-        if player.is_hit(box_enemies):
+        if player.is_hit(box_enemies) or player.is_hit(circle_enemies):
             game_over = True
 
     screen.fill(v.BLACK)
@@ -41,6 +44,8 @@ while running:
         player.render(screen)
         for be in box_enemies:
             be.render(screen)
+        for ce in circle_enemies:
+            ce.render(screen)
         current_time = time.time()
         int_time = int(current_time - start_time)
         time_render = font_time.render(f'Время: {int_time} сек.', True, v.BLUE)
@@ -52,7 +57,6 @@ while running:
         screen.blit(restart_text, (v.WID // 2 - restart_text.get_width() // 2, v.HEI // 2 + 40))
         time_text = font_time.render(f'Вы продержались {int_time} сек.', True, v.WHITE)
         screen.blit(time_text, (v.WID // 2 - time_text.get_width() // 2, v.HEI // 2 + 80))
-        start_time = time.time()
     pygame.display.flip()
     clock.tick(60)
 
