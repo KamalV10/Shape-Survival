@@ -28,9 +28,9 @@ while running:
         player.movement()
         player.barrier()
 
-        for e in box_enemies:
-            e.movement()
-            e.barrier()
+        for be in box_enemies:
+            be.movement()
+            be.barrier()
 
         if player.is_hit(box_enemies):
             game_over = True
@@ -39,8 +39,8 @@ while running:
 
     if not game_over:
         player.render(screen)
-        for e in box_enemies:
-            e.render(screen)
+        for be in box_enemies:
+            be.render(screen)
         current_time = time.time()
         int_time = int(current_time - start_time)
         time_render = font_time.render(f'Время: {int_time} сек.', True, v.BLUE)
