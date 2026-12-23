@@ -1,7 +1,7 @@
 from pygame.math import Vector2
 
 WID, HEI = 800, 800
-VERSION = 1.2
+VERSION = 2.0
 
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)

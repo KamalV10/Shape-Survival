@@ -1,4 +1,5 @@
 import pygame
+import math
 import vars as v
 import random
 
@@ -21,12 +22,12 @@ class Player():
             self.x += self.speed
 
     def barrier(self):
-        if self.x < 0:
-            self.x = 0
+        if self.x < self.size:
+            self.x = self.size
         if self.x > v.WID - self.size:
             self.x = v.WID - self.size
-        if self.y < 0:
-            self.y = 0
+        if self.y < self.size:
+            self.y = self.size
         if self.y > v.HEI - self.size:
             self.y = v.HEI - self.size
 
@@ -78,12 +79,27 @@ class EnemyBox():
     def check_collision(self, other):
         return self.get_rect().colliderect(other.get_rect())
 
-class CircleEnemy():
-    def __init__(self, x, y, speed, size, color, frames, directions):
-        self.x = x
-        self.y = y
+class EnemyCircle():
     def __init__(self, x, y, speed, size, color):
         self.pos = pygame.math.Vector2(x, y)
         self.speed = speed
         self.size = size
-        self.color = color        self.color = color
+        self.color = color
+        self.center = pygame.math.Vector2(v.WID // 2, v.HEI // 2)
+        offset = self.pos - self.center
+        self.orbit_radius = offset.length()
+        self.angle = math.atan2(offset.y, offset.x)
+
+    def movement(self):
+        self.angle += self.speed * 0.01
+        self.pos.x = self.center.x + self.orbit_radius * math.cos(self.angle)
+        self.pos.y = self.center.y + self.orbit_radius * math.sin(self.angle)
+
+    def render(self, screen):
+        pygame.draw.circle(screen, self.color, (int(self.pos.x), int(self.pos.y)), self.size)
+
+    def get_rect(self):
+        return pygame.Rect(self.pos.x - self.size, self.pos.y - self.size, self.size * 2, self.size * 2)
+    
+    def check_collision(self, other):
+        return self.get_rect().colliderect(other.get_rect())
