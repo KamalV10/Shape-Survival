@@ -9,10 +9,10 @@ def init(pygame):
         c.EnemyBox(700, 700, 10, 50, v.RED, 150, v.DIRECTIONS),
         ]
     circle_enemies = [
-        c.EnemyCircle(200, 200, 3, 25, v.GREEN),
-        c.EnemyCircle(600, 600, 3, 25, v.GREEN),
-        c.EnemyCircle(200, 600, 3, 25, v.GREEN),
-        c.EnemyCircle(600, 200, 3, 25, v.GREEN)
+        c.EnemyCircle(200, 200, 3, 25, v.GREEN, pygame.math.Vector2(v.WID // 2, v.HEI // 2)),
+        c.EnemyCircle(600, 600, 3, 25, v.GREEN, pygame.math.Vector2(v.WID // 2, v.HEI // 2)),
+        c.EnemyCircle(200, 600, 3, 25, v.GREEN, pygame.math.Vector2(v.WID // 2, v.HEI // 2)),
+        c.EnemyCircle(600, 200, 3, 25, v.GREEN, pygame.math.Vector2(v.WID // 2, v.HEI // 2))
     ]
     font_small = pygame.font.SysFont(None, 48)
     font_big = pygame.font.SysFont(None, 120)

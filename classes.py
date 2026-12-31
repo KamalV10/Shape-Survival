@@ -80,12 +80,12 @@ class EnemyBox():
         return self.get_rect().colliderect(other.get_rect())
 
 class EnemyCircle():
-    def __init__(self, x, y, speed, size, color):
+    def __init__(self, x, y, speed, size, color, center):
         self.pos = pygame.math.Vector2(x, y)
         self.speed = speed
         self.size = size
         self.color = color
-        self.center = pygame.math.Vector2(v.WID // 2, v.HEI // 2)
+        self.center = center
         offset = self.pos - self.center
         self.orbit_radius = offset.length()
         self.angle = math.atan2(offset.y, offset.x)
